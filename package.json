@@ -1,0 +1,53 @@
+{
+  "name": "alipay-mini-mcp",
+  "version": "0.1.0",
+  "description": "Alipay Mini Program MCP Server — build, analyze, and capture runtime logs from Alipay mini-programs via Claude Code",
+  "license": "MIT",
+  "author": "yssmiac7",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yssmiac7/alipay-mini-mcp"
+  },
+  "keywords": [
+    "alipay",
+    "mini-program",
+    "mcp",
+    "claude",
+    "claude-code",
+    "taro",
+    "debugger",
+    "log-capture"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "bin": {
+    "alipay-mini-mcp": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./cli": {
+      "import": "./dist/cli.js",
+      "default": "./dist/cli.js"
+    }
+  },
+  "files": [
+    "dist/",
+    "src/templates/"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.20.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0",
+    "@types/node": "^20.0.0"
+  }
+}
